@@ -3,7 +3,19 @@
 This is work in progress done in the hope that it might be useful.
 Some shortcuts on what to with beets
 
+# Common Commands
 
+### Move Album to Grouping Dir
+
+    beet import -A /data/music/music_data/beets/1/101_Strings --set album_grouping=World
+
+### Move a Singleton to Grouping Dir
+    
+    beet import -As  /data/music/music_data/beets/1/17_trouser_press_\(saturday_cl/11_-_17_trouser_press_.mp3 --set grouping=Rock
+
+### Delete File
+
+   beet remove -df /data/music/music_data/beets/2/20_humanoid_boogie_\(radio_1_c/11_-_20_humanoid_boogie_.mp3
 
 # Using beets and mopidy
 

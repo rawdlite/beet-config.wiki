@@ -21,6 +21,12 @@ Some shortcuts on what to with beets
 
    beet edit -a albumartist:A.R.E -f albumartist_sort  -f genre
 
+### Find exact expression
+
+   beet ls -a genre::^ambient$
+
+this exludes genres like 'Dark Ambient' which would otherwise be in the resultset
+
 # Using beets and mopidy
 
 ### Play Songs from the commandline

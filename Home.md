@@ -17,6 +17,10 @@ Some shortcuts on what to with beets
 
    beet remove -df /data/music/music_data/beets/2/20_humanoid_boogie_\(radio_1_c/11_-_20_humanoid_boogie_.mp3
 
+### Edit an Album
+
+   beet edit -a albumartist:A.R.E -f albumartist_sort  -f genre
+
 # Using beets and mopidy
 
 ### Play Songs from the commandline

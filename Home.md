@@ -35,6 +35,23 @@ On the other hand a path does not work well in the album context.
 
 this exludes genres like 'Dark Ambient' which would otherwise be in the resultset
 
+### Merge 2 or more albums
+Different values for original_year, year, genre etc can cause beet to distribute files in separate albums.
+These albums can have the same name yet have diferent ids.
+
+1. Remove Files from existing albums
+
+`beet remove album_id:5797`
+
+2. Move Files to same Dir. Delete Duplicates
+
+3. Write consistent Tags
+
+`mid3v2 -A "Peel Session" -a "cLOUDDEAD" -y 2002 /path/* `
+
+4. Import Album
+
+`beet import -A /data/music/music_data/beets/-Indie/cLOUDDEAD/2002-Peel_Session --set album_grouping=Indie --set genre='Hip Hop' --set original_year=2002`
 ## Using beets and mopidy
 
 ### Play Songs from the commandline

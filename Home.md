@@ -60,6 +60,12 @@ You can add the result of a beets query to mopidy tracklist like so:
  
     beet ls -f 'file://$path' artist:Brian Eno album:Before And After Science | mpc add
 
+### Play Contents of a Dir
+
+    mpc clear
+    find $1 -type f -exec mpc add file://{} \;
+    mpc play
+
 ## Cleanup Filesystem with find
 
 ### Delete empty Dirs
@@ -78,10 +84,13 @@ You can add the result of a beets query to mopidy tracklist like so:
 
      find . -type 'f' -printf '%h\n' | sort | uniq -c | sort -g
 
-### import as album when Dir has more than 3 files
+### Script to import as album when Dir has more than 3 files (using parent dir)
 
-     find . -type 'f' -printf '%h\n' | sort | uniq -c | sort -g | awk -F " " '$1>3{ print $NF }' | awk -F "/" '{print $1 "/" $2}' | xargs -n 1 beet import -A
+     #!/bin/bash
+     find "$PWD/$1" -type 'f' -printf '%h\n' | sort | uniq -c | sort -g | awk -F " " '$1>3{ print $NF "/.."}' | xargs -n 1 beet import -A
 
+Need to use absolute path otherwise beets creates duplicate entries.
 ### import as Singleton when Dir contains only 1 file
 
-     find . -type 'f' -printf '%h\n' | sort | uniq -c | sort -g | awk -F " " '$1<2{ print $NF }' | awk -F "/" '{print $1 "/" $2}' | xargs -n 1 beet import -As
+     #!/bin/bash
+     find "$PWD/$1" -type 'f' -printf '%h\n' | sort | uniq -c | sort -g | awk -F " " '$1<2{ print $NF }' | xargs -n 1 beet import -As
